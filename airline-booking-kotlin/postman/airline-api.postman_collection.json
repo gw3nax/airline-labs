@@ -1,0 +1,37 @@
+{
+  "info": {
+    "name": "Airline Booking API",
+    "_postman_id": "18b0ea13-f76f-4a07-b9d0-f9d971884900",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register Passenger",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/register",
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"passenger@air.local\",\n  \"password\": \"Password1\",\n  \"role\": \"PASSENGER\"\n}" }
+      }
+    },
+    {
+      "name": "Create Flight",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/flights",
+        "body": { "mode": "raw", "raw": "{\n  \"flightNumber\": \"SU100\",\n  \"origin\": \"LED\",\n  \"destination\": \"SVO\",\n  \"availableSeats\": 120,\n  \"basePrice\": 8500\n}" }
+      }
+    },
+    {
+      "name": "Create Booking",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/bookings",
+        "body": { "mode": "raw", "raw": "{\n  \"userId\": 1,\n  \"flightId\": 1,\n  \"seats\": 1,\n  \"fareType\": \"ECONOMY\"\n}" }
+      }
+    }
+  ],
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:8080" }]
+}
